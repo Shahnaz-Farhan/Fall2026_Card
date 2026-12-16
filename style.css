@@ -9,7 +9,7 @@ html, body {
 
 
 
-#user-level, #user-point{
+#user-level, .user-point{
     color: white;
     text-align: center;
     text-transform: uppercase;
@@ -90,3 +90,8 @@ html, body {
     gap: 20px;
     }
 
+.plus-minus-button {
+    padding: 12px;
+    display: inline-flex;
+    border-radius: 8px;
+}
