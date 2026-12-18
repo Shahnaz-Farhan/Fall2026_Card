@@ -58,13 +58,17 @@ allUser.push(shahnaz);
 console.log(allUser);
 
 function addUserCardToDom(user) {
-    const cardContainer = document.getElementById("card-container")
-    cardContainer.innerHTML += `
+    // const cardContainer = document.getElementById("card-container")
+    const $cardContainer = $("#card-container");
+
+    // cardContainer.innerHTML += `
+    $cardContainer.append(
+    `
         <div class ="card">
             <div class="left-info" style="background-color: ${user._color};">
                 <p id="user-level">Level ${user._level}</p>
                 <img src="${user._imageURL}" alt="${user._name}">
-                <p id="user-point-${user._name}" class = "user-point">${user._points} points</p>
+                <p id="user-point-${user._name}" class = "user-point" data-name="${user._name}">${user._points} points</p>
                 <div class="flex-wrap">
                     <button class = "plus-minus-button" onclick = "decrementPoints('${user._name}')">-</button>
                     <button class = "plus-minus-button" onclick = "incrementPoints('${user._name}')">+</button>
@@ -84,12 +88,14 @@ function addUserCardToDom(user) {
                 </div>
             </div>
         </div>
-    `
+    `)
 }
 
 // clear container and render all users
 function renderUsersToDom(userList) {
-    document.getElementById("card-container").innerHTML = ""
+    //clear container and render all users
+    //document.getElementById("card-container").innerHTML = ""
+    $("#card-container").empty();
     
 
     // user of userlist because we want value. user in userList will give us index
@@ -108,23 +114,30 @@ renderUsersToDom(allUser);
 function incrementPoints(name) {
     const user = allUser.find((user) => user._name === name);
     user._points +=1;
-    document.getElementById(`user-point-${user._name}`).textContent = `${user._points} points`
+    //document.getElementById(`user-point-${user._name}`).textContent = `${user._points} points`
+    //$(`#user-point-${user._name}`).text(`${user._points} points`)
+    //$(`#user-point-${user._name}`).text(`${user._points} points`);
+     $(`.user-point[data-name="${user._name}"]`).text(`${user._points} points`);
+
 }
 
 function decrementPoints(name) {
     const user = allUser.find((user) => user._name === name);
     user._points -=1;
-    document.getElementById(`user-point-${user._name}`).textContent = `${user._points} points`
+    //document.getElementById(`user-point-${user._name}`).textContent = `${user._points} points`
+    $(`.user-point[data-name="${user._name}"]`).text(`${user._points} points`);
 }
 
 // do plus minus button styling
 
 function sortUsers(){
-    const property = document.getElementById("sortBy").value;
-    console.log(property);
+    //const property = document.getElementById("sortBy").value;
+    
+    //console.log(property);
+    const $property = $("#sortBy").val();
     allUser.sort((a,b) => {
-        if (a[property] > b[property]) return 1;
-        if (a[property] < b[property]) return -1;
+        if (a[$property] > b[$property]) return 1; //change property to $property everyehere
+        if (a[$property] < b[$property]) return -1;
         return 0
     });
     console.log(allUser);
